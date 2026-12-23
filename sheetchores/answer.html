@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src https://script.google.com https://script.googleusercontent.com">
+<title>Approve or decline</title><style>
+body{font-family:Arial,sans-serif;background:#f6f7f9;color:#1f2328;margin:0;padding:12vh 20px;text-align:center}
+main{max-width:380px;margin:auto;background:#fff;border-radius:12px;padding:32px 24px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+h1{font-size:22px;margin:0 0 10px}p{color:#5b6470;line-height:1.5;margin:0 0 8px}
+button{font:bold 16px Arial;color:#fff;border:0;border-radius:8px;padding:13px 30px;margin-top:12px;cursor:pointer;background:#188038}button.no{background:#c5221f}
+button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #1f2328;outline-offset:2px}
+</style></head><body><main id="m" aria-live="polite"><p>Loading...</p><noscript><p>Turn on JavaScript to answer this request.</p></noscript></main>
+<script>
+// The code from the email stays after the # in the address, so it never reaches our website's server. It only goes to the add-on.
+var API='__EXEC__',m=document.getElementById('m'),q=new URLSearchParams(location.hash.slice(1)),r=q.get('r')||'',yes=q.get('a')!=='no';
+function say(h,p){m.textContent='';var a=document.createElement('h1'),b=document.createElement('p');a.textContent=h;b.textContent=p;m.appendChild(a);m.appendChild(b);return b;}
+function send(a){var c=new AbortController(),t=setTimeout(function(){c.abort();},30000);return fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({r:r,a:a}),signal:c.signal}).then(function(x){return x.json();}).then(function(x){clearTimeout(t);return x.state;});}
+function end(s){if(s==='done')say('Already answered','Someone already answered this request. You can close this page.');else if(s==='saved')say('Saved','The sheet updates within the hour. You can close this page.');else say('This link isn\'t valid','Open it again from the newest email.');}
+function ask(){
+  say(yes?'Approve this request?':'Decline this request?','The details are in the email you got.');
+  var b=document.createElement('button'),e=document.createElement('p');b.textContent=yes?'Yes, approve':'Yes, decline';if(!yes)b.className='no';m.appendChild(b);m.appendChild(e);e.style.marginTop='12px';
+  b.onclick=function(){b.disabled=true;b.textContent='Saving...';e.textContent='';send(yes?'yes':'no').then(end).catch(function(){b.disabled=false;b.textContent='Try again';e.textContent='That didn\'t go through. Check your internet and try again.';});};
+}
+if(!/^[0-9a-f-]{36}\.[0-9a-f]{32}$/.test(r))end('bad');else send('').then(function(s){s==='ask'?ask():end(s);}).catch(ask);
+</script></body></html>
