@@ -10,7 +10,7 @@ button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #1f2
 </style></head><body><main id="m" aria-live="polite"><p>Loading...</p><noscript><p>Turn on JavaScript to answer this request.</p></noscript></main>
 <script>
 // The code from the email stays after the # in the address, so it never reaches our website's server. It only goes to the add-on.
-var API='__EXEC__',m=document.getElementById('m'),q=new URLSearchParams(location.hash.slice(1)),r=q.get('r')||'',yes=q.get('a')!=='no';
+var API='https://script.google.com/macros/s/AKfycbzkX_3aipNOo-kAHPsUiPeMYHslPr6T7tk48l8961XWfVcAESQKgwHfkNdYEabWnUjh/exec',m=document.getElementById('m'),q=new URLSearchParams(location.hash.slice(1)),r=q.get('r')||'',yes=q.get('a')!=='no';
 function say(h,p){m.textContent='';var a=document.createElement('h1'),b=document.createElement('p');a.textContent=h;b.textContent=p;m.appendChild(a);m.appendChild(b);return b;}
 function send(a){var c=new AbortController(),t=setTimeout(function(){c.abort();},30000);return fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({r:r,a:a}),signal:c.signal}).then(function(x){return x.json();}).then(function(x){clearTimeout(t);return x.state;});}
 function end(s){if(s==='done')say('Already answered','Someone already answered this request. You can close this page.');else if(s==='saved')say('Saved','The sheet updates within the hour. You can close this page.');else say('This link isn\'t valid','Open it again from the newest email.');}
